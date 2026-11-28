@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura de Computadoras</title>
+
+<style>
+  /* COLORES: cambia estos códigos y se actualiza toda la página */
+  :root {
+    --bg: #f3f5f9;       /* fondo */
+    --card: #ffffff;     /* fondo de cada unidad */
+    --text: #1b2433;     /* texto */
+    --muted: #55637a;    /* texto secundario */
+    --line: #d5dce8;     /* líneas */
+    --accent: #2455d6;   /* color principal */
+  }
+  /* Modo oscuro (se activa solo si tu dispositivo lo usa) */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1624; --card: #172136; --text: #e8eef8;
+      --muted: #9aabc4; --line: #2b3b57; --accent: #8aaeff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1624; --card: #172136; --text: #e8eef8;
+    --muted: #9aabc4; --line: #2b3b57; --accent: #8aaeff;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* Caja central: limita el ancho y deja espacio a los lados */
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 16px 56px;
+  }
+
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+  h2 { font-size: 1.4rem; margin: 40px 0 12px; }
+  .intro { color: var(--muted); margin: 0; }
+
+  /* Cada unidad */
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  summary {
+    cursor: pointer;
+    padding: 16px 20px;
+    font-weight: 600;
+  }
+  summary small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  summary:hover { color: var(--accent); }
+  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+  .content { padding: 0 20px 20px; border-top: 1px solid var(--line); }
+  .content h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+  .content p, .content li { max-width: 62ch; }
+  .content ul, .content ol { padding-left: 1.2rem; }
+
+  /* Lista de archivos de cada unidad */
+  .content ul.files, .box ul.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .files a { color: var(--accent); font-weight: 600; }
+  .files span { display: block; font-size: 0.9rem; color: var(--muted); }
+
+  /* Caja de la sección Prácticas */
+  .box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  /* Esquema de subtemas: los números van en gris y cada nivel se sangra */
+  .content ul.outline,
+  .content ul.outline ul { list-style: none; padding: 0; margin: 0; }
+  .content ul.outline ul { padding-left: 14px; margin: 2px 0 6px 6px; border-left: 1px solid var(--line); }
+  .outline li { margin: 3px 0; }
+  .outline .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.5em; }
+  .content ul.outline > li > .t { font-weight: 600; }
+
+  .contact p { margin: 4px 0; overflow-wrap: anywhere; }
+  .refs { padding-left: 1.2rem; }
+  .refs li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Arquitectura de Computadoras</h1>
+    <p class="intro">Apuntes del curso, organizados en cuatro unidades. Toca una unidad para ver sus archivos y subtemas.</p>
+  </header>
+
+  <main>
+    <h2>Unidades</h2>
+
+    <!-- Cada unidad es un bloque <details>.
+         Lo que va en <summary> siempre se ve; el resto se despliega.
+         "Archivos": cada <li> es un enlace a un archivo de la carpeta "archivos".
+         Para mover un archivo a otra unidad, corta su <li> y pégalo en la lista de esa unidad. -->
+
+    <details>
+      <summary>Unidad 1 · Arquitectura de cómputo <small>Modelos, componentes, memoria, entrada/salida, buses e interrupciones</small></summary>
+      <div class="content">
+        <h3>Archivos</h3>
+        <ul class="files">
+          <li><a href="archivos/unidad1.pdf" target="_blank" rel="noopener">Unidad 1 · Arquitectura de computadoras</a><span>PDF · 49 páginas · apuntes de la unidad</span></li>
+        </ul>
+        <h3>Información adicional</h3>
+        <ul class="files">
+          <li><a href="archivos/MEMORIAS_Y_GAMAS.pdf" target="_blank" rel="noopener">Memorias y gamas</a><span>PDF · 15 páginas · presentación · complementa 1.2.2 Memoria</span></li>
+        </ul>
+        <h3>Subtemas</h3>
+        <ul class="outline">
+          <li><span class="n">1.1</span><span class="t">Modelos de arquitectura de cómputo</span>
+            <ul>
+            <li><span class="n">1.1.1</span><span class="t">Clásicas</span></li>
+            <li><span class="n">1.1.2</span><span class="t">Segmentadas</span></li>
+            <li><span class="n">1.1.3</span><span class="t">De multiprocesamiento</span></li>
+              </ul>
+          </li>
+          <li><span class="n">1.2</span><span class="t">Análisis de componentes</span>
+            <ul>
+            <li><span class="n">1.2.1</span><span class="t">Arquitecturas</span>
+              <ul>
+              <li><span class="n">1.2.1.1</span><span class="t">Unidad central de procesamiento</span></li>
+              <li><span class="n">1.2.1.2</span><span class="t">Unidad de aritmética lógica</span></li>
+              <li><span class="n">1.2.1.3</span><span class="t">Registros</span></li>
+              <li><span class="n">1.2.1.4</span><span class="t">Buses</span></li>
+                </ul>
+            </li>
+            <li><span class="n">1.2.2</span><span class="t">Memoria</span>
+              <ul>
+              <li><span class="n">1.2.2.1</span><span class="t">Conceptos básicos de manejo de la memoria</span></li>
+              <li><span class="n">1.2.2.2</span><span class="t">Memoria principal</span></li>
+              <li><span class="n">1.2.2.3</span><span class="t">Memoria caché</span></li>
+                </ul>
+            </li>
+            <li><span class="n">1.2.3</span><span class="t">Manejo de la entrada/salida</span>
+              <ul>
+              <li><span class="n">1.2.3.1</span><span class="t">Módulos de entrada y salida</span></li>
+              <li><span class="n">1.2.3.2</span><span class="t">Entrada/salida programada</span></li>
+              <li><span class="n">1.2.3.3</span><span class="t">Entrada y salida mediante interrupciones</span></li>
+              <li><span class="n">1.2.3.4</span><span class="t">Acceso directo a memoria</span></li>
+              <li><span class="n">1.2.3.5</span><span class="t">Canales y procesadores de entrada/salida</span></li>
+                </ul>
+            </li>
+            <li><span class="n">1.2.4</span><span class="t">Buses</span>
+              <ul>
+              <li><span class="n">1.2.4.1</span><span class="t">Tipos de buses</span></li>
+              <li><span class="n">1.2.4.2</span><span class="t">Estructura de los buses</span></li>
+              <li><span class="n">1.2.4.3</span><span class="t">Jerarquía de los buses</span></li>
+                </ul>
+            </li>
+            <li><span class="n">1.2.5</span><span class="t">Interrupciones</span></li>
+              </ul>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Unidad 2 · Estructura y funcionamiento de la unidad central de procesamiento <small>Organización, registros, ciclo de instrucción y casos de estudio</small></summary>
+      <div class="content">
+        <h3>Archivos</h3>
+        <ul class="files">
+          <li><a href="archivos/unidad2_Arquitectura_de_computadoras.pdf" target="_blank" rel="noopener">Unidad 2 · Estructura y funciones de la CPU</a><span>PDF · 17 páginas · presentación</span></li>
+        </ul>
+        <h3>Información adicional</h3>
+        <ul class="files">
+          <li><a href="archivos/Arquitectura_de_Computadoras_Procesadores.pdf" target="_blank" rel="noopener">Procesadores Intel y AMD</a><span>PDF · 26 páginas · presentación · complementa 2.4 Casos de estudio de CPU reales</span></li>
+        </ul>
+        <h3>Subtemas</h3>
+        <ul class="outline">
+          <li><span class="n">2.1</span><span class="t">Organización del procesador</span></li>
+          <li><span class="n">2.2</span><span class="t">Estructura de registros</span>
+            <ul>
+            <li><span class="n">2.2.1</span><span class="t">Registros visibles para el usuario</span></li>
+            <li><span class="n">2.2.2</span><span class="t">Registros de control y de estados</span></li>
+            <li><span class="n">2.2.3</span><span class="t">Ejemplos de registros de CPU reales</span></li>
+              </ul>
+          </li>
+          <li><span class="n">2.3</span><span class="t">El ciclo de instrucción</span>
+            <ul>
+            <li><span class="n">2.3.1</span><span class="t">Ciclo fetch - decode - execute</span></li>
+            <li><span class="n">2.3.2</span><span class="t">Segmentación de instrucciones</span></li>
+            <li><span class="n">2.3.3</span><span class="t">Conjunto de instrucciones, características y funciones</span></li>
+            <li><span class="n">2.3.4</span><span class="t">Modos de direccionamiento</span></li>
+              </ul>
+          </li>
+          <li><span class="n">2.4</span><span class="t">Casos de estudio de CPU reales</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Unidad 3 · Arquitectura de computadoras <small>Chipset, aplicaciones y ambientes de servicio</small></summary>
+      <div class="content">
+        <h3>Archivos</h3>
+        <ul class="files">
+          <li><a href="archivos/UNIDAD_3_ARQUITECTURA_DE_COMPUTADORAS.pdf" target="_blank" rel="noopener">Unidad 3 · Arquitectura de computadoras</a><span>PDF · 27 páginas · presentación</span></li>
+        </ul>
+        <h3>Subtemas</h3>
+        <ul class="outline">
+          <li><span class="n">3.1</span><span class="t">Chipset</span>
+            <ul>
+            <li><span class="n">3.1.1</span><span class="t">Unidad central de procesamiento</span></li>
+            <li><span class="n">3.1.2</span><span class="t">Controlador de bus</span></li>
+            <li><span class="n">3.1.3</span><span class="t">Puertas de entrada salida E/S CD</span></li>
+            <li><span class="n">3.1.4</span><span class="t">Controlador de interrupciones</span></li>
+            <li><span class="n">3.1.5</span><span class="t">Controlador de acceso directo a memoria (DMA)</span></li>
+            <li><span class="n">3.1.6</span><span class="t">Circuitos de temporización</span></li>
+            <li><span class="n">3.1.7</span><span class="t">Circuitos de control</span></li>
+            <li><span class="n">3.1.8</span><span class="t">Circuitos de video</span></li>
+              </ul>
+          </li>
+          <li><span class="n">3.2</span><span class="t">Aplicaciones</span>
+            <ul>
+            <li><span class="n">3.2.1</span><span class="t">Entrada/salida</span></li>
+            <li><span class="n">3.2.2</span><span class="t">Almacenamiento</span></li>
+            <li><span class="n">3.2.3</span><span class="t">Fuentes de alimentación</span></li>
+              </ul>
+          </li>
+          <li><span class="n">3.3</span><span class="t">Ambientes de servicio</span>
+            <ul>
+            <li><span class="n">3.3.1</span><span class="t">Negocios</span></li>
+            <li><span class="n">3.3.2</span><span class="t">Industria</span></li>
+            <li><span class="n">3.3.3</span><span class="t">Comercio electrónico</span></li>
+              </ul>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Unidad 4 · Procesamiento paralelo <small>Computación paralela, memoria compartida y memoria distribuida</small></summary>
+      <div class="content">
+        <h3>Archivos</h3>
+        <ul class="files">
+          <li><a href="archivos/Unidad4.html" target="_blank" rel="noopener">Unidad 4 · Procesamiento paralelo</a><span>Presentación interactiva · se abre en otra pestaña</span></li>
+        </ul>
+        <h3>Subtemas</h3>
+        <ul class="outline">
+          <li><span class="n">4.1</span><span class="t">Aspectos básicos de la computación paralela</span></li>
+          <li><span class="n">4.2</span><span class="t">Tipos de computación paralela</span>
+            <ul>
+            <li><span class="n">4.2.1</span><span class="t">Clasificación</span></li>
+            <li><span class="n">4.2.2</span><span class="t">Arquitectura de computadores secuenciales</span></li>
+            <li><span class="n">4.2.3</span><span class="t">Organización de direcciones de memoria</span></li>
+              </ul>
+          </li>
+          <li><span class="n">4.3</span><span class="t">Sistema de memoria (compartida) multiprocesadores</span>
+            <ul>
+            <li><span class="n">4.3.1</span><span class="t">Redes de interconexión dinámica (indirecta) medio compartido conmutados</span></li>
+              </ul>
+          </li>
+          <li><span class="n">4.4</span><span class="t">Sistema de memoria distribuida multicomputadores</span>
+            <ul>
+            <li><span class="n">4.4.1</span><span class="t">Redes de interconexión estáticas</span></li>
+              </ul>
+          </li>
+          <li><span class="n">4.5</span><span class="t">Casos para estudios</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <h2>Prácticas</h2>
+    <!-- Reportes de práctica: los PDF están en la carpeta "practicas" -->
+    <div class="box">
+      <ul class="files">
+        <li><a href="practicas/Reporte-Practica-1.pdf" target="_blank" rel="noopener">Práctica 1 · Componentes principales de los equipos de cómputo</a><span>PDF · 14 páginas · Unidad 1 · 23/09/2026</span></li>
+        <li><a href="practicas/Reporte-Practica-2.pdf" target="_blank" rel="noopener">Práctica 2 · Procesadores</a><span>PDF · 5 páginas · Unidad 2 · 15/10/2026</span></li>
+        <li><a href="practicas/Reporte-Practica-3.pdf" target="_blank" rel="noopener">Práctica 3 · Diseño de equipos de cómputo</a><span>PDF · 5 páginas · 13/11/2026</span></li>
+        <li><a href="practicas/Reporte-Practica-4.pdf" target="_blank" rel="noopener">Práctica 4 · Desensamble y ensamble de equipo de cómputo</a><span>PDF · 5 páginas · bitácora · 27/11/2026</span></li>
+      </ul>
+    </div>
+
+    <h2>Datos de contacto</h2>
+    <div class="contact">
+      <p><strong>Nombre:</strong> Saul Alexandr Loza Karnaukh</p>
+      <p><strong>Correo:</strong> L24050902@saltillo.tecnm.mx</p>
+      <p><strong>Institución:</strong> Instituto Tecnológico de Saltillo</p>
+    </div>
+
+    <h2>Bibliografías</h2>
+    <ul class="refs">
+      <li>Stallings, W. <em>Organización y arquitectura de computadores.</em></li>
+      <li>Patterson, D. A. y Hennessy, J. L. <em>Computer Organization and Design.</em></li>
+      <li>Tanenbaum, A. S. <em>Structured Computer Organization.</em></li>
+    </ul>
+  </main>
+
+</div>
+</body>
+</html>
