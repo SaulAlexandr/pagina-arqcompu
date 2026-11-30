@@ -4,185 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitectura de Computadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  /* COLORES: cambia estos códigos y se actualiza toda la página */
+  /* ===== DISEÑO =====
+     Tema grafito y ámbar: fondo gris carbón y líneas doradas
+     como las pistas de una tarjeta madre.
+     COLORES: cambia estos códigos y se actualiza toda la página. */
   :root {
-    --bg: #f3f5f9;       /* fondo */
-    --card: #ffffff;     /* fondo de cada unidad */
-    --soft: #eef2f8;     /* fondo de diagramas y tablas */
-    --text: #1b2433;     /* texto */
-    --muted: #55637a;    /* texto secundario */
-    --line: #d5dce8;     /* líneas */
-    --accent: #2455d6;   /* color principal */
-  }
-  /* Modo oscuro (se activa solo si tu dispositivo lo usa) */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1624; --card: #172136; --soft: #1d2940; --text: #e8eef8;
-      --muted: #9aabc4; --line: #2b3b57; --accent: #8aaeff;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f1624; --card: #172136; --soft: #1d2940; --text: #e8eef8;
-    --muted: #9aabc4; --line: #2b3b57; --accent: #8aaeff;
+    --ink: #0f1114;      /* fondo de la página */
+    --deep: #1c2026;
+    --royal: #c97a1e;
+    --royal2: #ff7a45;
+    --sky: #ffb93d;      /* ámbar principal */
+    --sky2: #ffd98a;
+    --w1: #ffb93d; --w2: #ff7a45; --w3: #ffd98a; --w4: #f5a35c;   /* color de cada unidad */
+
+    /* Estos nombres los usan los diagramas */
+    --bg: #121418;
+    --card: #20252c;
+    --soft: rgba(255, 170, 60, 0.081);
+    --text: #f4f1ea;
+    --muted: #aaa497;
+    --line: rgba(255, 185, 61, 0.18);
+    --accent: #ffb93d;
+
+    --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
-    background: var(--bg);
+    margin: 0;
     color: var(--text);
-    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-family: var(--body);
     font-size: 17px;
     line-height: 1.6;
-    margin: 0;
+    overflow-x: hidden;
+    background:
+      radial-gradient(1100px 620px at 85% -8%, rgba(255, 150, 40, .14), transparent 60%),
+      radial-gradient(800px 600px at -10% 35%, rgba(255, 185, 61, 0.1), transparent 60%),
+      var(--ink);
+    background-attachment: fixed;
   }
-
-  /* Caja central: limita el ancho y deja espacio a los lados */
-  .page {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 40px 16px 56px;
+  /* Cuadrícula tenue de fondo */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 185, 61, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 185, 61, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 25%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 25%, transparent 75%);
   }
+  a { color: var(--sky); }
+  ::selection { background: rgba(255, 185, 61, 0.35); }
 
-  h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
-  h2 { font-size: 1.4rem; margin: 40px 0 12px; }
-  .intro { color: var(--muted); margin: 0; }
-  a { color: var(--accent); }
+  /* ===== Barra de navegación ===== */
+  .topnav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 12, 15, 0.72);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .in { max-width: 900px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 18px; height: 54px; }
+  .brand { font-family: var(--mono); font-weight: 600; font-size: .85rem; letter-spacing: .12em; color: var(--sky); text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 10px; height: 10px; background: var(--sky); transform: rotate(45deg); box-shadow: 0 0 12px var(--sky); display: inline-block; }
+  .topnav nav { display: flex; gap: 4px; overflow-x: auto; margin-left: auto; scrollbar-width: none; }
+  .topnav nav::-webkit-scrollbar { display: none; }
+  .topnav nav a { color: var(--muted); text-decoration: none; font-size: .88rem; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .topnav nav a:hover { color: var(--text); background: rgba(255, 185, 61, 0.1); }
 
-  /* Cada unidad */
-  details {
-    background: var(--card);
+  /* Caja central */
+  .page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* ===== Portada ===== */
+  .hero { position: relative; padding: 64px 0 36px; }
+  .traces { position: absolute; right: 0; top: 24px; width: min(400px, 55%); height: auto; opacity: .5; z-index: -1; pointer-events: none; }
+  .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); margin: 0 0 14px; }
+  h1 {
+    font-family: var(--display); font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1; margin: 0 0 18px; text-wrap: balance;
+    background: linear-gradient(100deg, #fff 0%, var(--sky2) 55%, var(--sky) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .intro { color: var(--sky2); font-size: 1.1rem; max-width: 56ch; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 28px 0 24px; max-width: 620px; }
+  .stats div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(255, 170, 60, 0.063); }
+  .stats b { display: block; font-family: var(--display); font-size: 1.8rem; line-height: 1.1; color: #fff; }
+  .stats span { font-size: .8rem; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); color: var(--text); background: rgba(255, 185, 61, 0.06); }
+  .btn:hover { border-color: var(--sky); }
+  .btn.primary { background: linear-gradient(100deg, var(--sky), var(--royal2)); border-color: transparent; color: var(--ink); box-shadow: 0 8px 28px rgba(255, 170, 60, 0.203); }
+  .btn.primary:hover { filter: brightness(1.1); }
+
+  /* ===== Encabezados de sección ===== */
+  .sechead { margin: 52px 0 18px; scroll-margin-top: 70px; }
+  .sechead .eyebrow { margin-bottom: 4px; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+
+  /* ===== Cada unidad ===== */
+  details { border-radius: 12px; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  /* Flechita que gira al abrir */
+  summary::after {
+    content: ""; width: 9px; height: 9px; flex: none;
+    border-right: 2px solid var(--sky); border-bottom: 2px solid var(--sky);
+    transform: rotate(45deg); transition: transform .25s ease; margin: 0 4px 4px auto;
+  }
+  details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+
+  details.unit {
+    --u: var(--w1);
+    position: relative; overflow: hidden; margin-bottom: 14px;
+    background: linear-gradient(160deg, rgba(255, 185, 61, 0.081), rgba(24, 27, 33, 0.87));
     border: 1px solid var(--line);
-    border-radius: 8px;
-    margin-bottom: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+    transition: border-color .2s;
   }
-  summary {
-    cursor: pointer;
-    padding: 16px 20px;
-    font-weight: 600;
-  }
-  summary small {
-    display: block;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  summary:hover { color: var(--accent); }
-  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  details.unit::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--u); box-shadow: 0 0 16px var(--u); }
+  details.unit:hover, details.unit[open] { border-color: color-mix(in srgb, var(--u) 55%, transparent); }
+  details.unit > summary { display: flex; align-items: center; gap: 18px; padding: 20px 22px; }
+  .unum { font-family: var(--mono); font-size: 2.1rem; font-weight: 600; line-height: 1; color: var(--u); text-shadow: 0 0 20px color-mix(in srgb, var(--u) 55%, transparent); min-width: 2.4ch; }
+  .utitle { font-family: var(--display); font-weight: 700; font-size: 1.22rem; line-height: 1.25; }
+  .ulabel { display: block; font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--u); margin-bottom: 2px; }
+  .utitle small { display: block; font-family: var(--body); font-weight: 400; font-size: .9rem; color: var(--muted); margin-top: 4px; }
+  details.unit > summary:hover .utitle { color: #fff; }
 
-  .content { padding: 0 20px 20px; border-top: 1px solid var(--line); }
-  .content h3 { font-size: 1.05rem; margin: 20px 0 8px; }
-  .content p, .content li { max-width: 66ch; }
+  .content { padding: 4px 22px 24px; border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: no-preference) {
+    details.unit[open] > .content, details.sub[open] > .inner { animation: rise .35s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+  .content h3 {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-weight: 500; font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: var(--u);
+    margin: 24px 0 12px;
+  }
+  .content h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .content p, .content li { max-width: 68ch; }
   .content ul, .content ol { padding-left: 1.2rem; }
 
-  /* Lista de archivos de cada unidad */
-  .content ul.files, .box ul.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .files a { color: var(--accent); font-weight: 600; }
-  .files span { display: block; font-size: 0.9rem; color: var(--muted); }
-
-  /* Caja de la sección Prácticas */
-  .box {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 18px 20px;
+  /* Archivos: cada uno es una ficha */
+  .content ul.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .files li { position: relative; max-width: none; padding: 12px 16px 12px 66px; border: 1px solid var(--line); border-radius: 10px; background: rgba(10, 12, 15, 0.45); transition: border-color .2s, background .2s; }
+  .files li::before {
+    content: "PDF"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .08em;
+    width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px;
+    color: var(--ink); background: linear-gradient(140deg, var(--sky2), var(--sky));
   }
+  .files li.web::before { content: "WEB"; background: linear-gradient(140deg, var(--w3), var(--royal2)); color: var(--ink); }
+  .files li:hover { border-color: var(--sky); background: rgba(255, 170, 60, 0.099); }
+  .files a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .files a::after { content: ""; position: absolute; inset: 0; }
+  .files span { display: block; font-size: .85rem; color: var(--muted); }
 
-  /* Esquema de subtemas: los números van en gris y cada nivel se sangra */
-  .content ul.outline,
-  .content ul.outline ul { list-style: none; padding: 0; margin: 0; }
-  .content ul.outline ul { padding-left: 14px; margin: 2px 0 6px 6px; border-left: 1px solid var(--line); }
+  /* Esquema de subtemas */
+  .content ul.outline, .content ul.outline ul { list-style: none; padding: 0; margin: 0; }
+  .content ul.outline ul { padding-left: 16px; margin: 2px 0 6px 8px; border-left: 1px dashed var(--line); }
   .outline li { margin: 3px 0; }
-  .outline .n, .topic .n, .sub > summary .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.5em; font-weight: 400; }
+  .outline .n, .topic .n, .sub > summary .n { font-family: var(--mono); font-size: .86em; color: var(--sky); font-variant-numeric: tabular-nums; margin-right: .6em; font-weight: 500; }
   .content ul.outline > li > .t { font-weight: 600; }
-  .outline a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  .outline a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .outline a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
+  .outline a:hover { color: var(--sky2); border-bottom-color: var(--sky); }
 
   /* ===== Información de cada unidad ===== */
-  /* Cada subtema principal es un bloque desplegable dentro de la unidad */
-  .content details.sub { background: var(--bg); margin: 10px 0; }
-  .content details.sub > summary { padding: 12px 16px; }
-  .sub > .inner { padding: 4px 16px 16px; border-top: 1px solid var(--line); }
-  .topic { margin-top: 18px; scroll-margin-top: 16px; }
-  .topic h4 { font-size: 1rem; margin: 0 0 6px; }
-  .topic h5 { font-size: 0.95rem; margin: 14px 0 4px; }
+  .content details.sub { background: rgba(10, 12, 15, 0.45); border: 1px solid var(--line); margin: 10px 0; scroll-margin-top: 70px; }
+  .content details.sub[open] { background: rgba(10, 12, 15, 0.6); }
+  .sub > summary { display: flex; align-items: center; padding: 14px 16px; font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+  .sub > summary:hover { color: var(--sky2); }
+  .sub > .inner { padding: 6px 16px 18px; border-top: 1px solid var(--line); }
+  .topic { margin-top: 26px; scroll-margin-top: 70px; }
+  .topic h4 { font-family: var(--display); font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .topic h5 { font-family: var(--display); font-weight: 600; font-size: .98rem; color: var(--sky2); margin: 16px 0 4px; }
   .topic p { margin: 6px 0; }
   .lead { color: var(--muted); }
+  strong, b { color: #fff; }
 
-  /* Tarjetas en cuadrícula */
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 0.93rem; }
-  .card b { display: block; color: var(--accent); margin-bottom: 2px; }
+  /* Tarjetas */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+  .card { background: linear-gradient(160deg, rgba(255, 185, 61, 0.072), rgba(24, 27, 33, 0.6)); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; font-size: .92rem; }
+  .card b { display: block; color: var(--sky); margin-bottom: 3px; font-family: var(--display); font-weight: 700; }
   .card ul { margin: 4px 0 0; }
-  .pro b { color: #1f8a4c; } .con b { color: #c0392b; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pro b { color: #5fd08e; } :root:not([data-theme="light"]) .con b { color: #ff8a7a; } }
+  .pro { border-color: rgba(95, 208, 142, .35); } .pro b { color: #6ee0a0; }
+  .con { border-color: rgba(255, 138, 122, .35); } .con b { color: #ff9a8c; }
 
   /* Pasos en secuencia */
-  .flow { list-style: none; padding: 0 !important; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .flow li { flex: 1 1 130px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; max-width: none; }
-  .flow li b { display: block; }
+  .flow { list-style: none; padding: 0 !important; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .flow li { flex: 1 1 130px; max-width: none; background: rgba(255, 170, 60, 0.072); border: 1px solid var(--line); border-top: 3px solid var(--sky); border-radius: 8px; padding: 9px 11px; font-size: .9rem; }
+  .flow li b { display: block; font-family: var(--display); color: var(--sky2); }
 
   /* Diagramas */
-  figure.fig { margin: 14px 0; padding: 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+  figure.fig { margin: 16px 0; padding: 16px; background: rgba(10, 12, 15, 0.55); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 0 0 40px rgba(255, 170, 60, 0.081); }
   .fig svg { width: 100%; height: auto; display: block; }
-  .fig figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
-  .fig svg text { fill: var(--text); font-family: inherit; font-size: 13px; }
+  .fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .fig svg text { fill: var(--text); font-family: var(--body); font-size: 13px; }
   .fig svg .c { text-anchor: middle; }
   .fig svg .s { font-size: 11px; fill: var(--muted); }
-  .fig svg .h { font-weight: 700; font-size: 14px; }
+  .fig svg .h { font-family: var(--display); font-weight: 700; font-size: 15px; fill: var(--sky2); }
   .fig svg .b { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
-  .fig svg .g { fill: var(--card); stroke: var(--muted); stroke-width: 1.2; }
+  .fig svg .g { fill: #16191e; stroke: var(--muted); stroke-width: 1.2; }
   .fig svg .ln { stroke: var(--muted); stroke-width: 2; fill: none; }
-  .fig svg .bus { stroke: var(--accent); stroke-width: 5; fill: none; stroke-linecap: round; opacity: .55; }
+  .fig svg .bus { stroke: var(--accent); stroke-width: 5; fill: none; stroke-linecap: round; opacity: .6; }
   .fig svg .dash { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
   .fig svg .dot { fill: var(--accent); }
   .fig svg .on { fill: var(--accent); }
   .ahp { fill: var(--muted); }
 
   /* Tablas */
-  .tbl { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 6px; }
-  table.data { border-collapse: collapse; width: 100%; font-size: 0.88rem; background: var(--card); }
-  table.data th, table.data td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.data th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+  .tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: .87rem; background: rgba(10, 12, 15, 0.4); }
+  table.data th, table.data td { text-align: left; padding: 7px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { background: rgba(255, 185, 61, .14); color: var(--sky2); font-family: var(--mono); font-weight: 500; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
   table.data tr:last-child td { border-bottom: 0; }
-  table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  table.data code, .topic code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+  table.data tr:hover td { background: rgba(255, 185, 61, 0.05); }
+  table.data td.num { font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+  table.data code, .topic code { font-family: var(--mono); font-size: .88em; color: var(--sky); background: rgba(255, 185, 61, 0.1); padding: 1px 6px; border-radius: 5px; }
 
   /* Diagrama de segmentación (pipeline) */
-  table.pipe { border-collapse: separate; border-spacing: 3px; font-size: 0.78rem; margin: 0 auto; }
-  table.pipe th { color: var(--muted); font-weight: 400; padding: 2px 6px; text-align: center; }
-  table.pipe th.r { text-align: right; white-space: nowrap; }
-  table.pipe td { width: 42px; height: 28px; text-align: center; border-radius: 4px; font-weight: 600; }
-  .s1 { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
-  .s2 { background: color-mix(in srgb, var(--accent) 24%, var(--card)); }
-  .s3 { background: color-mix(in srgb, var(--accent) 34%, var(--card)); }
-  .s4 { background: color-mix(in srgb, var(--accent) 44%, var(--card)); }
-  .s5 { background: color-mix(in srgb, var(--accent) 54%, var(--card)); }
+  table.pipe { border-collapse: separate; border-spacing: 3px; font-size: .78rem; margin: 0 auto; }
+  table.pipe th { color: var(--muted); font-weight: 400; padding: 2px 6px; text-align: center; font-family: var(--mono); }
+  table.pipe th.r { text-align: right; white-space: nowrap; font-family: var(--body); }
+  table.pipe td { width: 42px; height: 28px; text-align: center; border-radius: 5px; font-family: var(--mono); font-weight: 600; }
+  .s1 { background: color-mix(in srgb, var(--sky) 14%, var(--card)); }
+  .s2 { background: color-mix(in srgb, var(--sky) 26%, var(--card)); }
+  .s3 { background: color-mix(in srgb, var(--sky) 38%, var(--card)); }
+  .s4 { background: color-mix(in srgb, var(--sky) 50%, var(--card)); color: var(--ink); }
+  .s5 { background: color-mix(in srgb, var(--sky) 62%, var(--card)); color: var(--ink); }
 
   /* Pirámide de jerarquía de memoria */
   .pyr { display: grid; gap: 4px; justify-items: center; margin: 4px 0; }
-  .pyr div { background: color-mix(in srgb, var(--accent) 16%, var(--card)); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; text-align: center; font-size: 0.86rem; }
-  .pyr div span { color: var(--muted); font-size: 0.8rem; }
-  .pyr-axis { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+  .pyr div { background: linear-gradient(90deg, rgba(255, 170, 60, 0.203), rgba(255, 185, 61, 0.22)); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; text-align: center; font-size: .86rem; }
+  .pyr div span { color: var(--sky2); opacity: .8; font-size: .8rem; }
+  .pyr-axis { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-top: 6px; }
 
-  /* Barras simples (gráfica de Amdahl) */
-  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; font-size: 0.85rem; }
-  .bars .bar { height: 14px; background: var(--accent); border-radius: 3px; opacity: .75; }
-  .bars .lbl { color: var(--muted); white-space: nowrap; }
+  /* Barras (gráfica de Amdahl) */
+  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 10px; align-items: center; font-size: .85rem; }
+  .bars .bar { height: 14px; background: linear-gradient(90deg, var(--royal2), var(--sky)); border-radius: 3px; box-shadow: 0 0 12px rgba(255, 185, 61, 0.35); }
+  .bars .lbl { color: var(--muted); white-space: nowrap; font-family: var(--mono); font-size: .8rem; }
+  .bars > span:not(.lbl) { font-family: var(--mono); font-size: .8rem; }
 
-  .note { border-left: 3px solid var(--accent); background: var(--soft); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 0.92rem; margin: 10px 0; }
-  .formula { font-family: ui-monospace, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; display: inline-block; margin: 4px 0; }
+  .note { border-left: 3px solid var(--sky); background: rgba(255, 185, 61, 0.08); padding: 9px 13px; border-radius: 0 8px 8px 0; font-size: .92rem; margin: 12px 0; }
+  .formula { font-family: var(--mono); color: var(--sky2); background: rgba(255, 185, 61, 0.08); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; display: inline-block; margin: 4px 0; }
   dl.terms { margin: 8px 0; }
-  dl.terms dt { font-weight: 600; margin-top: 8px; }
-  dl.terms dd { margin: 2px 0 0 0; max-width: 66ch; }
-  .src { font-size: 0.85rem; color: var(--muted); }
+  dl.terms dt { font-weight: 600; color: var(--sky2); margin-top: 10px; }
+  dl.terms dd { margin: 2px 0 0 0; max-width: 68ch; }
+  .src { font-size: .85rem; color: var(--muted); }
 
-  .contact p { margin: 4px 0; overflow-wrap: anywhere; }
-  .refs { padding-left: 1.2rem; }
-  .refs li { margin-bottom: 6px; }
+  /* ===== Prácticas ===== */
+  .practices { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 560px) { .practices { grid-template-columns: 1fr; } }
+  .practices li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, rgba(255, 185, 61, 0.081), rgba(24, 27, 33, 0.85)); transition: border-color .2s, transform .2s; }
+  .practices li:hover { border-color: var(--sky); }
+  @media (prefers-reduced-motion: no-preference) { .practices li:hover { transform: translateY(-2px); } }
+  .pnum { font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; color: var(--sky); }
+  .practices a { color: var(--text); font-family: var(--display); font-weight: 700; font-size: 1.08rem; line-height: 1.25; text-decoration: none; }
+  .practices a::after { content: ""; position: absolute; inset: 0; }
+  .practices .meta { font-size: .84rem; color: var(--muted); margin-top: auto; }
+
+  /* ===== Contacto y bibliografía ===== */
+  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: linear-gradient(160deg, rgba(255, 185, 61, 0.063), rgba(24, 27, 33, 0.75)); }
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .contact div span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
+  .contact div p { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .refs { list-style: none; padding: 0; margin: 0; counter-reset: ref; }
+  .refs li { counter-increment: ref; position: relative; padding-left: 40px; margin-bottom: 10px; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; font-family: var(--mono); color: var(--sky); font-size: .9rem; }
+
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--line); text-align: center; padding: 22px 16px 30px; font-size: .82rem; color: var(--muted); }
+  footer b { font-family: var(--mono); font-weight: 500; letter-spacing: .14em; color: var(--sky); }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    details.unit > summary { gap: 12px; padding: 16px; }
+    .unum { font-size: 1.6rem; }
+    .content { padding: 4px 14px 20px; }
+    .sub > .inner { padding: 6px 12px 16px; }
+    .traces { width: 70%; opacity: .3; }
+    .topnav nav a { padding: 6px 8px; font-size: .82rem; }
+  }
 </style>
 </head>
 <body>
@@ -195,15 +306,63 @@
   </defs>
 </svg>
 
+<!-- Barra superior: se queda fija al bajar -->
+<div class="topnav">
+  <div class="in">
+    <a class="brand" href="#inicio"><i></i>ARQ·COMPU</a>
+    <nav aria-label="Secciones">
+      <a href="#unidades">Unidades</a>
+      <a href="#practicas">Prácticas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#bibliografia">Bibliografía</a>
+    </nav>
+  </div>
+</div>
+
 <div class="page">
 
-  <header>
+  <header class="hero" id="inicio">
+    <!-- Dibujo decorativo: un chip con sus pistas -->
+    <svg class="traces" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+      <g stroke="#ffb93d" stroke-width="1.5" stroke-opacity=".7">
+        <path d="M240 115 H180 L150 85 H30"/>
+        <path d="M240 145 H120 L100 165 H10"/>
+        <path d="M240 175 H190 L160 205 H60"/>
+        <path d="M265 90 V40 L290 15 H390"/>
+        <path d="M295 90 V55 H360"/>
+        <path d="M325 200 V250 L300 275 H170"/>
+        <path d="M265 200 V230 H210"/>
+        <path d="M350 130 H392"/>
+      </g>
+      <g fill="#ffb93d">
+        <circle cx="30" cy="85" r="4"/><circle cx="10" cy="165" r="4"/><circle cx="60" cy="205" r="4"/>
+        <circle cx="390" cy="15" r="4"/><circle cx="360" cy="55" r="4"/><circle cx="170" cy="275" r="4"/>
+        <circle cx="210" cy="230" r="4"/><circle cx="392" cy="130" r="4"/>
+      </g>
+      <rect x="240" y="90" width="110" height="110" rx="12" fill="#1c2026" stroke="#ffb93d" stroke-opacity=".8" stroke-width="1.5"/>
+      <rect x="262" y="112" width="66" height="66" rx="6" stroke="#ff7a45" stroke-width="1.5"/>
+      <text x="295" y="150" text-anchor="middle" fill="#ffd98a" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">CPU</text>
+    </svg>
+    <p class="eyebrow">Instituto Tecnológico de Saltillo · Portafolio del curso</p>
     <h1>Arquitectura de Computadoras</h1>
-    <p class="intro">Apuntes del curso, organizados en cuatro unidades. Toca una unidad para ver sus archivos, sus subtemas y la información de cada uno con diagramas.</p>
+    <p class="intro">Apuntes del curso organizados en cuatro unidades: desde los componentes de una computadora hasta el procesamiento paralelo. Toca una unidad para ver sus archivos, sus subtemas y la información de cada uno con diagramas.</p>
+    <div class="stats">
+      <div><b>4</b><span>unidades</span></div>
+      <div><b>4</b><span>prácticas</span></div>
+      <div><b>18</b><span>diagramas</span></div>
+      <div><b>10</b><span>archivos</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#unidades">Ver unidades ↓</a>
+      <a class="btn" href="#practicas">Prácticas</a>
+    </div>
   </header>
 
   <main>
-    <h2>Unidades</h2>
+    <div class="sechead" id="unidades">
+      <p class="eyebrow">01 · Contenido</p>
+      <h2>Unidades</h2>
+    </div>
 
     <!-- Cada unidad es un bloque <details>.
          Lo que va en <summary> siempre se ve; el resto se despliega.
@@ -212,8 +371,8 @@
          "Información de la unidad": cada subtema principal es un bloque <details class="sub">. -->
 
     <!-- ===================================================== UNIDAD 1 -->
-    <details>
-      <summary>Unidad 1 · Arquitectura de cómputo <small>Modelos, componentes, memoria, entrada/salida, buses e interrupciones</small></summary>
+    <details class="unit" style="--u: var(--w1)">
+      <summary><span class="unum">01</span><span class="utitle"><span class="ulabel">Unidad 1</span>Arquitectura de cómputo<small>Modelos, componentes, memoria, entrada/salida, buses e interrupciones</small></span></summary>
       <div class="content">
         <h3>Archivos</h3>
         <ul class="files">
@@ -584,8 +743,8 @@
     </details>
 
     <!-- ===================================================== UNIDAD 2 -->
-    <details>
-      <summary>Unidad 2 · Estructura y funcionamiento de la unidad central de procesamiento <small>Organización, registros, ciclo de instrucción y casos de estudio</small></summary>
+    <details class="unit" style="--u: var(--w2)">
+      <summary><span class="unum">02</span><span class="utitle"><span class="ulabel">Unidad 2</span>Estructura y funcionamiento de la unidad central de procesamiento<small>Organización, registros, ciclo de instrucción y casos de estudio</small></span></summary>
       <div class="content">
         <h3>Archivos</h3>
         <ul class="files">
@@ -788,8 +947,8 @@
     </details>
 
     <!-- ===================================================== UNIDAD 3 -->
-    <details>
-      <summary>Unidad 3 · Arquitectura de computadoras <small>Chipset, aplicaciones y ambientes de servicio</small></summary>
+    <details class="unit" style="--u: var(--w3)">
+      <summary><span class="unum">03</span><span class="utitle"><span class="ulabel">Unidad 3</span>Arquitectura de computadoras<small>Chipset, aplicaciones y ambientes de servicio</small></span></summary>
       <div class="content">
         <h3>Archivos</h3>
         <ul class="files">
@@ -1127,12 +1286,12 @@
     </details>
 
     <!-- ===================================================== UNIDAD 4 -->
-    <details>
-      <summary>Unidad 4 · Procesamiento paralelo <small>Computación paralela, memoria compartida y memoria distribuida</small></summary>
+    <details class="unit" style="--u: var(--w4)">
+      <summary><span class="unum">04</span><span class="utitle"><span class="ulabel">Unidad 4</span>Procesamiento paralelo<small>Computación paralela, memoria compartida y memoria distribuida</small></span></summary>
       <div class="content">
         <h3>Archivos</h3>
         <ul class="files">
-          <li><a href="Unidad4.html" target="_blank" rel="noopener">Unidad 4 · Procesamiento paralelo</a><span>Presentación interactiva · se abre en otra pestaña</span></li>
+          <li class="web"><a href="Unidad4.html" target="_blank" rel="noopener">Unidad 4 · Procesamiento paralelo</a><span>Presentación interactiva · se abre en otra pestaña</span></li>
         </ul>
         <h3>Subtemas</h3>
         <ul class="outline">
@@ -1460,33 +1619,47 @@
       </div>
     </details>
 
-    <h2>Prácticas</h2>
-    <!-- Reportes de práctica -->
-    <div class="box">
-      <ul class="files">
-        <li><a href="Reporte-Practica-1.pdf" target="_blank" rel="noopener">Práctica 1 · Componentes principales de los equipos de cómputo</a><span>PDF · 14 páginas · Unidad 1 · 23/09/2026</span></li>
-        <li><a href="Reporte-Practica-2.pdf" target="_blank" rel="noopener">Práctica 2 · Procesadores</a><span>PDF · 5 páginas · Unidad 2 · 15/10/2026</span></li>
-        <li><a href="Reporte-Practica-3.pdf" target="_blank" rel="noopener">Práctica 3 · Diseño de equipos de cómputo</a><span>PDF · 5 páginas · 13/11/2026</span></li>
-        <li><a href="Reporte-Practica-4.pdf" target="_blank" rel="noopener">Práctica 4 · Desensamble y ensamble de equipo de cómputo</a><span>PDF · 5 páginas · bitácora · 27/11/2026</span></li>
+    <div class="sechead" id="practicas">
+      <p class="eyebrow">02 · Reportes</p>
+      <h2>Prácticas</h2>
+    </div>
+    <!-- Reportes de práctica: cada <li> es una tarjeta -->
+    <ol class="practices">
+      <li><span class="pnum">PRÁCTICA 01</span><a href="Reporte-Practica-1.pdf" target="_blank" rel="noopener">Componentes principales de los equipos de cómputo</a><span class="meta">PDF · 14 páginas · Unidad 1 · 23/09/2026</span></li>
+      <li><span class="pnum">PRÁCTICA 02</span><a href="Reporte-Practica-2.pdf" target="_blank" rel="noopener">Procesadores</a><span class="meta">PDF · 5 páginas · Unidad 2 · 15/10/2026</span></li>
+      <li><span class="pnum">PRÁCTICA 03</span><a href="Reporte-Practica-3.pdf" target="_blank" rel="noopener">Diseño de equipos de cómputo</a><span class="meta">PDF · 5 páginas · 13/11/2026</span></li>
+      <li><span class="pnum">PRÁCTICA 04</span><a href="Reporte-Practica-4.pdf" target="_blank" rel="noopener">Desensamble y ensamble de equipo de cómputo</a><span class="meta">PDF · 5 páginas · bitácora · 27/11/2026</span></li>
+    </ol>
+
+    <div class="sechead" id="contacto">
+      <p class="eyebrow">03 · Autor</p>
+      <h2>Datos de contacto</h2>
+    </div>
+    <div class="panel contact">
+      <div><span>Nombre</span><p>Saul Alexandr Loza Karnaukh</p></div>
+      <div><span>Correo</span><p><a href="mailto:L24050902@saltillo.tecnm.mx">L24050902@saltillo.tecnm.mx</a></p></div>
+      <div><span>Institución</span><p>Instituto Tecnológico de Saltillo</p></div>
+    </div>
+
+    <div class="sechead" id="bibliografia">
+      <p class="eyebrow">04 · Fuentes</p>
+      <h2>Bibliografías</h2>
+    </div>
+    <div class="panel">
+      <ul class="refs">
+        <li>Stallings, W. <em>Organización y arquitectura de computadores.</em></li>
+        <li>Patterson, D. A. y Hennessy, J. L. <em>Computer Organization and Design.</em></li>
+        <li>Tanenbaum, A. S. <em>Structured Computer Organization.</em></li>
       </ul>
     </div>
-
-    <h2>Datos de contacto</h2>
-    <div class="contact">
-      <p><strong>Nombre:</strong> Saul Alexandr Loza Karnaukh</p>
-      <p><strong>Correo:</strong> L24050902@saltillo.tecnm.mx</p>
-      <p><strong>Institución:</strong> Instituto Tecnológico de Saltillo</p>
-    </div>
-
-    <h2>Bibliografías</h2>
-    <ul class="refs">
-      <li>Stallings, W. <em>Organización y arquitectura de computadores.</em></li>
-      <li>Patterson, D. A. y Hennessy, J. L. <em>Computer Organization and Design.</em></li>
-      <li>Tanenbaum, A. S. <em>Structured Computer Organization.</em></li>
-    </ul>
   </main>
 
 </div>
+
+<footer>
+  <b>ARQ·COMPU</b><br>
+  Arquitectura de Computadoras · Instituto Tecnológico de Saltillo · 2026
+</footer>
 
 <script>
   // Al tocar un subtema, abre los bloques que lo contienen para que se vea su información.
